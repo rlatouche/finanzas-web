@@ -99,377 +99,381 @@
       }
     </style>
   </head>
-<html>
-  <!-- =================================================================== -->
-  <!-- VISTA 2: REGISTRAR / EDITAR MOVIMIENTO                              -->
-  <!-- =================================================================== -->
-  <section id="vista-registrar" class="d-none">
-    <div class="card form-card shadow-sm p-4 bg-white">
-      <!-- Banner Modo Edición -->
-      <div
-        id="bannerEdicion"
-        class="alert alert-warning d-none d-flex justify-content-between align-items-center"
-      >
-        <span id="textoEdicion" class="fw-bold">✏️ Editando transacción</span>
-        <button
-          type="button"
-          id="btnCancelarEdicion"
-          class="btn btn-sm btn-outline-dark"
+  <html>
+    <!-- =================================================================== -->
+    <!-- VISTA 2: REGISTRAR / EDITAR MOVIMIENTO                              -->
+    <!-- =================================================================== -->
+    <section id="vista-registrar" class="d-none">
+      <div class="card form-card shadow-sm p-4 bg-white">
+        <!-- Banner Modo Edición -->
+        <div
+          id="bannerEdicion"
+          class="alert alert-warning d-none d-flex justify-content-between align-items-center"
         >
-          Cancelar Edición
-        </button>
-      </div>
-
-      <!-- Selector de Tipo de Formulario -->
-      <ul
-        class="nav nav-pills nav-fill mb-4 bg-light p-1 rounded"
-        id="tabsRegistro"
-      >
-        <li class="nav-item">
+          <span id="textoEdicion" class="fw-bold">✏️ Editando transacción</span>
           <button
-            class="nav-link active fw-semibold"
-            data-subvista="simple"
             type="button"
+            id="btnCancelarEdicion"
+            class="btn btn-sm btn-outline-dark"
           >
-            📝 Transacción
+            Cancelar Edición
           </button>
-        </li>
-        <li class="nav-item">
-          <button
-            class="nav-link fw-semibold"
-            data-subvista="transferencia"
-            type="button"
-          >
-            🔄 Transferencia
-          </button>
-        </li>
-        <li class="nav-item">
-          <button
-            class="nav-link fw-semibold"
-            data-subvista="compuesto"
-            type="button"
-          >
-            📊 Desglose
-          </button>
-        </li>
-      </ul>
+        </div>
 
-      <div id="alertaRegistro" class="alert d-none" role="alert"></div>
-
-      <!-- SUBVISTA A: TRANSACCIÓN SIMPLE (SERIE 1) -->
-      <form id="formSimple">
-        <div class="row g-3">
-          <div class="col-md-6">
-            <label class="form-label small fw-bold">Fecha</label>
-            <input type="date" id="txFecha" class="form-control" required />
-          </div>
-          <div class="col-md-6">
-            <label class="form-label small fw-bold">Tipo de Movimiento</label>
-            <select id="txTipo" class="form-select" required>
-              <option value="Gasto" selected>📉 Gasto (-)</option>
-              <option value="Ingreso">📈 Ingreso (+)</option>
-            </select>
-          </div>
-
-          <div class="col-12">
-            <label class="form-label small fw-bold">Beneficiario</label>
-            <select id="txBeneficiario" class="form-select" required></select>
-          </div>
-
-          <div id="boxSugerencias" class="col-12 d-none">
-            <div
-              class="p-2 rounded bg-primary-subtle border border-primary-subtle"
+        <!-- Selector de Tipo de Formulario -->
+        <ul
+          class="nav nav-pills nav-fill mb-4 bg-light p-1 rounded"
+          id="tabsRegistro"
+        >
+          <li class="nav-item">
+            <button
+              class="nav-link active fw-semibold"
+              data-subvista="simple"
+              type="button"
             >
-              <div class="small fw-bold text-primary mb-1">
-                Sugerencias recientes (clic para aplicar):
+              📝 Transacción
+            </button>
+          </li>
+          <li class="nav-item">
+            <button
+              class="nav-link fw-semibold"
+              data-subvista="transferencia"
+              type="button"
+            >
+              🔄 Transferencia
+            </button>
+          </li>
+          <li class="nav-item">
+            <button
+              class="nav-link fw-semibold"
+              data-subvista="compuesto"
+              type="button"
+            >
+              📊 Desglose
+            </button>
+          </li>
+        </ul>
+
+        <div id="alertaRegistro" class="alert d-none" role="alert"></div>
+
+        <!-- SUBVISTA A: TRANSACCIÓN SIMPLE (SERIE 1) -->
+        <form id="formSimple">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Fecha</label>
+              <input type="date" id="txFecha" class="form-control" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Tipo de Movimiento</label>
+              <select id="txTipo" class="form-select" required>
+                <option value="Gasto" selected>📉 Gasto (-)</option>
+                <option value="Ingreso">📈 Ingreso (+)</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label small fw-bold">Beneficiario</label>
+              <select id="txBeneficiario" class="form-select" required></select>
+            </div>
+
+            <div id="boxSugerencias" class="col-12 d-none">
+              <div
+                class="p-2 rounded bg-primary-subtle border border-primary-subtle"
+              >
+                <div class="small fw-bold text-primary mb-1">
+                  Sugerencias recientes (clic para aplicar):
+                </div>
+                <div
+                  id="listaSugerencias"
+                  class="d-flex flex-column gap-1"
+                ></div>
               </div>
-              <div id="listaSugerencias" class="d-flex flex-column gap-1"></div>
+            </div>
+
+            <div id="boxNuevoBen" class="col-12 d-none">
+              <label class="form-label small fw-bold text-primary"
+                >Nombre del Nuevo Beneficiario</label
+              >
+              <input
+                type="text"
+                id="txNuevoBen"
+                class="form-control"
+                placeholder="Escribe el nombre..."
+              />
+            </div>
+
+            <div class="col-md-7">
+              <label class="form-label small fw-bold">Cuenta</label>
+              <select id="txCuenta" class="form-select" required></select>
+            </div>
+            <div class="col-md-5">
+              <label class="form-label small fw-bold">Monto</label>
+              <div class="input-group">
+                <span id="txMonedaBadge" class="input-group-text fw-bold"
+                  >COP</span
+                >
+                <input
+                  type="number"
+                  id="txMonto"
+                  class="form-control"
+                  step="0.01"
+                  placeholder="0.00"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Categoría</label>
+              <select id="txCategoria" class="form-select" required></select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Subcategoría</label>
+              <select id="txSubcategoria" class="form-select"></select>
+            </div>
+
+            <div id="boxNuevaCat" class="col-md-6 d-none">
+              <label class="form-label small fw-bold text-primary"
+                >Nueva Categoría</label
+              >
+              <input
+                type="text"
+                id="txNuevaCat"
+                class="form-control"
+                placeholder="Ej: Mascotas"
+              />
+            </div>
+            <div id="boxNuevaSub" class="col-md-6 d-none">
+              <label class="form-label small fw-bold text-primary"
+                >Nueva Subcategoría</label
+              >
+              <input
+                type="text"
+                id="txNuevaSub"
+                class="form-control"
+                placeholder="Ej: Veterinario"
+              />
+            </div>
+
+            <div class="col-12">
+              <label class="form-label small fw-bold">Memorando</label>
+              <input
+                type="text"
+                id="txMemo"
+                class="form-control"
+                placeholder="Nota ..."
+              />
+            </div>
+
+            <div class="col-12 mt-4">
+              <button
+                type="submit"
+                id="btnGuardarSimple"
+                class="btn btn-primary w-100 fw-bold py-2"
+              >
+                Guardar Transacción
+              </button>
             </div>
           </div>
+        </form>
 
-          <div id="boxNuevoBen" class="col-12 d-none">
-            <label class="form-label small fw-bold text-primary"
-              >Nombre del Nuevo Beneficiario</label
-            >
-            <input
-              type="text"
-              id="txNuevoBen"
-              class="form-control"
-              placeholder="Escribe el nombre..."
-            />
-          </div>
+        <!-- SUBVISTA B: TRANSFERENCIA (SERIE 2) -->
+        <form id="formTransferencia" class="d-none">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label small fw-bold">Fecha</label>
+              <input type="date" id="trFecha" class="form-control" required />
+            </div>
 
-          <div class="col-md-7">
-            <label class="form-label small fw-bold">Cuenta</label>
-            <select id="txCuenta" class="form-select" required></select>
-          </div>
-          <div class="col-md-5">
-            <label class="form-label small fw-bold">Monto</label>
-            <div class="input-group">
-              <span id="txMonedaBadge" class="input-group-text fw-bold"
-                >COP</span
+            <div class="col-md-7">
+              <label class="form-label small fw-bold">Cuenta Origen</label>
+              <select id="trOrigen" class="form-select" required></select>
+            </div>
+            <div class="col-md-5">
+              <label id="lblMontoOrigen" class="form-label small fw-bold"
+                >Monto a Retirar</label
               >
               <input
                 type="number"
-                id="txMonto"
+                id="trMontoOrigen"
                 class="form-control"
                 step="0.01"
                 placeholder="0.00"
                 required
               />
             </div>
-          </div>
 
-          <div class="col-md-6">
-            <label class="form-label small fw-bold">Categoría</label>
-            <select id="txCategoria" class="form-select" required></select>
-          </div>
-          <div class="col-md-6">
-            <label class="form-label small fw-bold">Subcategoría</label>
-            <select id="txSubcategoria" class="form-select"></select>
-          </div>
-
-          <div id="boxNuevaCat" class="col-md-6 d-none">
-            <label class="form-label small fw-bold text-primary"
-              >Nueva Categoría</label
-            >
-            <input
-              type="text"
-              id="txNuevaCat"
-              class="form-control"
-              placeholder="Ej: Mascotas"
-            />
-          </div>
-          <div id="boxNuevaSub" class="col-md-6 d-none">
-            <label class="form-label small fw-bold text-primary"
-              >Nueva Subcategoría</label
-            >
-            <input
-              type="text"
-              id="txNuevaSub"
-              class="form-control"
-              placeholder="Ej: Veterinario"
-            />
-          </div>
-
-          <div class="col-12">
-            <label class="form-label small fw-bold">Memorando</label>
-            <input
-              type="text"
-              id="txMemo"
-              class="form-control"
-              placeholder="Nota ..."
-            />
-          </div>
-
-          <div class="col-12 mt-4">
-            <button
-              type="submit"
-              id="btnGuardarSimple"
-              class="btn btn-primary w-100 fw-bold py-2"
-            >
-              Guardar Transacción
-            </button>
-          </div>
-        </div>
-      </form>
-
-      <!-- SUBVISTA B: TRANSFERENCIA (SERIE 2) -->
-      <form id="formTransferencia" class="d-none">
-        <div class="row g-3">
-          <div class="col-12">
-            <label class="form-label small fw-bold">Fecha</label>
-            <input type="date" id="trFecha" class="form-control" required />
-          </div>
-
-          <div class="col-md-7">
-            <label class="form-label small fw-bold">Cuenta Origen</label>
-            <select id="trOrigen" class="form-select" required></select>
-          </div>
-          <div class="col-md-5">
-            <label id="lblMontoOrigen" class="form-label small fw-bold"
-              >Monto a Retirar</label
-            >
-            <input
-              type="number"
-              id="trMontoOrigen"
-              class="form-control"
-              step="0.01"
-              placeholder="0.00"
-              required
-            />
-          </div>
-
-          <div class="col-md-7">
-            <label class="form-label small fw-bold">Cuenta Destino</label>
-            <select id="trDestino" class="form-select" required></select>
-          </div>
-          <div id="boxMontoDestino" class="col-md-5 d-none">
-            <label
-              id="lblMontoDestino"
-              class="form-label small fw-bold text-primary"
-              >Monto a Recibir</label
-            >
-            <input
-              type="number"
-              id="trMontoDestino"
-              class="form-control"
-              step="0.01"
-              placeholder="0.00"
-            />
-          </div>
-
-          <div class="col-12">
-            <label class="form-label small fw-bold">Nota / Comentario</label>
-            <input
-              type="text"
-              id="trNota"
-              class="form-control"
-              placeholder="Nota ..."
-            />
-          </div>
-
-          <div class="col-12 mt-4">
-            <button
-              type="submit"
-              id="btnGuardarTr"
-              class="btn btn-primary w-100 fw-bold py-2"
-            >
-              Registrar Transferencia
-            </button>
-          </div>
-        </div>
-      </form>
-
-      <!-- SUBVISTA C: ASIENTO COMPUESTO / DESGLOSE (SERIE 3) -->
-      <div id="formCompuesto" class="d-none">
-        <div class="p-3 mb-3 rounded bg-primary-subtle border border-primary">
-          <label class="form-label small fw-bold text-primary"
-            >📂 Plantillas Guardadas</label
-          >
-          <div class="input-group input-group-sm mb-2">
-            <select id="selPlantillas" class="form-select">
-              <option value="">-- Mis Plantillas --</option>
-            </select>
-            <button
-              type="button"
-              id="btnCargarPlantilla"
-              class="btn btn-primary"
-            >
-              Cargar
-            </button>
-            <button
-              type="button"
-              id="btnBorrarPlantilla"
-              class="btn btn-danger"
-            >
-              🗑️
-            </button>
-          </div>
-          <div class="input-group input-group-sm">
-            <input
-              type="text"
-              id="txtNombrePlantilla"
-              class="form-control"
-              placeholder="Nombre para guardar esta estructura..."
-            />
-            <button
-              type="button"
-              id="btnGuardarPlantilla"
-              class="btn btn-outline-primary bg-white"
-            >
-              Guardar Plantilla
-            </button>
-          </div>
-        </div>
-
-        <div class="p-3 mb-3 rounded border bg-light">
-          <div class="row g-2">
-            <div class="col-md-6">
-              <label class="form-label small fw-bold">Fecha</label>
-              <input
-                type="date"
-                id="cmpFecha"
-                class="form-control form-control-sm"
-              />
+            <div class="col-md-7">
+              <label class="form-label small fw-bold">Cuenta Destino</label>
+              <select id="trDestino" class="form-select" required></select>
             </div>
-            <div class="col-md-6">
-              <label class="form-label small fw-bold"
-                >Tipo Asiento Principal</label
-              >
-              <select id="cmpTipo" class="form-select form-select-sm">
-                <option value="GASTO">📉 Egreso / Gasto</option>
-                <option value="INGRESO">💰 Ingreso</option>
-              </select>
-            </div>
-            <div class="col-12">
-              <label class="form-label small fw-bold"
-                >Beneficiario Principal</label
-              >
-              <select id="cmpBen" class="form-select form-select-sm"></select>
-            </div>
-            <div class="col-md-8">
-              <label class="form-label small fw-bold"
-                >Cuenta Origen / Fuente</label
-              >
-              <select
-                id="cmpCuenta"
-                class="form-select form-select-sm"
-              ></select>
-            </div>
-            <div class="col-md-4">
-              <label class="form-label small fw-bold">Moneda</label>
-              <input
-                type="text"
-                id="cmpMoneda"
-                class="form-control form-control-sm"
-                readonly
-              />
-            </div>
-            <div class="col-12">
-              <label class="form-label small fw-bold"
-                >Monto Total (Referencia)</label
+            <div id="boxMontoDestino" class="col-md-5 d-none">
+              <label
+                id="lblMontoDestino"
+                class="form-label small fw-bold text-primary"
+                >Monto a Recibir</label
               >
               <input
                 type="number"
-                id="cmpMontoRef"
-                class="form-control form-control-sm"
+                id="trMontoDestino"
+                class="form-control"
                 step="0.01"
-                placeholder="Ej: -800000 o 800000"
+                placeholder="0.00"
               />
             </div>
+
+            <div class="col-12">
+              <label class="form-label small fw-bold">Nota / Comentario</label>
+              <input
+                type="text"
+                id="trNota"
+                class="form-control"
+                placeholder="Nota ..."
+              />
+            </div>
+
+            <div class="col-12 mt-4">
+              <button
+                type="submit"
+                id="btnGuardarTr"
+                class="btn btn-primary w-100 fw-bold py-2"
+              >
+                Registrar Transferencia
+              </button>
+            </div>
           </div>
+        </form>
+
+        <!-- SUBVISTA C: ASIENTO COMPUESTO / DESGLOSE (SERIE 3) -->
+        <div id="formCompuesto" class="d-none">
+          <div class="p-3 mb-3 rounded bg-primary-subtle border border-primary">
+            <label class="form-label small fw-bold text-primary"
+              >📂 Plantillas Guardadas</label
+            >
+            <div class="input-group input-group-sm mb-2">
+              <select id="selPlantillas" class="form-select">
+                <option value="">-- Mis Plantillas --</option>
+              </select>
+              <button
+                type="button"
+                id="btnCargarPlantilla"
+                class="btn btn-primary"
+              >
+                Cargar
+              </button>
+              <button
+                type="button"
+                id="btnBorrarPlantilla"
+                class="btn btn-danger"
+              >
+                🗑️
+              </button>
+            </div>
+            <div class="input-group input-group-sm">
+              <input
+                type="text"
+                id="txtNombrePlantilla"
+                class="form-control"
+                placeholder="Nombre para guardar esta estructura..."
+              />
+              <button
+                type="button"
+                id="btnGuardarPlantilla"
+                class="btn btn-outline-primary bg-white"
+              >
+                Guardar Plantilla
+              </button>
+            </div>
+          </div>
+
+          <div class="p-3 mb-3 rounded border bg-light">
+            <div class="row g-2">
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">Fecha</label>
+                <input
+                  type="date"
+                  id="cmpFecha"
+                  class="form-control form-control-sm"
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-bold"
+                  >Tipo Asiento Principal</label
+                >
+                <select id="cmpTipo" class="form-select form-select-sm">
+                  <option value="GASTO">📉 Egreso / Gasto</option>
+                  <option value="INGRESO">💰 Ingreso</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-bold"
+                  >Beneficiario Principal</label
+                >
+                <select id="cmpBen" class="form-select form-select-sm"></select>
+              </div>
+              <div class="col-md-8">
+                <label class="form-label small fw-bold"
+                  >Cuenta Origen / Fuente</label
+                >
+                <select
+                  id="cmpCuenta"
+                  class="form-select form-select-sm"
+                ></select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-bold">Moneda</label>
+                <input
+                  type="text"
+                  id="cmpMoneda"
+                  class="form-control form-control-sm"
+                  readonly
+                />
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-bold"
+                  >Monto Total (Referencia)</label
+                >
+                <input
+                  type="number"
+                  id="cmpMontoRef"
+                  class="form-control form-control-sm"
+                  step="0.01"
+                  placeholder="Ej: -800000 o 800000"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div
+            id="contenedorPartidas"
+            class="d-flex flex-column gap-3 mb-3"
+          ></div>
+
+          <button
+            type="button"
+            id="btnAddPartida"
+            class="btn btn-success btn-sm w-100 fw-bold mb-3"
+          >
+            + Añadir Partida Manual
+          </button>
+
+          <div
+            id="boxCuadre"
+            class="alert alert-danger text-end fw-bold py-2 mb-3"
+          >
+            Diferencia: $0.00
+          </div>
+
+          <button
+            type="button"
+            id="btnGuardarCompuesto"
+            class="btn btn-primary w-100 fw-bold py-2"
+            disabled
+          >
+            Guardar Asiento Compuesto
+          </button>
         </div>
-
-        <div
-          id="contenedorPartidas"
-          class="d-flex flex-column gap-3 mb-3"
-        ></div>
-
-        <button
-          type="button"
-          id="btnAddPartida"
-          class="btn btn-success btn-sm w-100 fw-bold mb-3"
-        >
-          + Añadir Partida Manual
-        </button>
-
-        <div
-          id="boxCuadre"
-          class="alert alert-danger text-end fw-bold py-2 mb-3"
-        >
-          Diferencia: $0.00
-        </div>
-
-        <button
-          type="button"
-          id="btnGuardarCompuesto"
-          class="btn btn-primary w-100 fw-bold py-2"
-          disabled
-        >
-          Guardar Asiento Compuesto
-        </button>
       </div>
-    </div>
-  </section>
+    </section>
+  </html>
 </html>

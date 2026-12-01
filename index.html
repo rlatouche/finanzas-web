@@ -2855,12 +2855,12 @@
           let indiceGrupo = 0;
           listaDiv.innerHTML = "";
 
-// 1. Identifica qué IDs tienen cabecera padre (exactamente la misma regla que `esAm`)
-const idsConPadre = new Set(
-  movimientosHistorial
-    .filter((m) => m.memo === "Asiento Compuesto")
-    .map((m) => m.idTransaccion)
-);
+          // 1. Identifica qué IDs tienen cabecera padre (exactamente la misma regla que `esAm`)
+          const idsConPadre = new Set(
+            movimientosHistorial
+              .filter((m) => m.memo === "Asiento Compuesto")
+              .map((m) => m.idTransaccion),
+          );
 
           movimientosHistorial.forEach((item, index) => {
             const esTr = item.tipo === "Transferencia";

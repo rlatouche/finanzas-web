@@ -2854,6 +2854,13 @@
           let grupoIdActual = null;
           let indiceGrupo = 0;
           listaDiv.innerHTML = "";
+        
+          // 1. Antes del .forEach que renderiza las tarjetas, identifica qué IDs tienen cabecera padre (esAm)
+const idsConPadre = new Set(
+  movimientosHistorial
+    .filter((m) => m.esAm || m.tipo === "Asiento Múltiple" || m.tipo === "Desglose") // ajusta según cómo calculas `esAm`
+    .map((m) => m.idTransaccion)
+);
 
           movimientosHistorial.forEach((item, index) => {
             const esTr = item.tipo === "Transferencia";
@@ -2905,10 +2912,15 @@
             card.className = `card hist-card p-3 shadow-sm ${item.conciliado && modoConc ? "fila-conciliada" : ""}`;
             card.style.backgroundColor = colorFondo;
             card.style.borderLeft = `6px solid ${colorBorde}`;
-            if (esParteDeDesglose && !esAm) {
+            // if (esParteDeDesglose && !esAm) {
+            //   card.dataset.hijoDe = item.idTransaccion;
+            //   card.classList.add("d-none");
+            // }
+            if (esParteDeDesglose && !esAm && idsConPadre.has(item.idTransaccion)) {
               card.dataset.hijoDe = item.idTransaccion;
               card.classList.add("d-none");
             }
+            
 
             card.innerHTML = `
                   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">

@@ -2890,8 +2890,18 @@
                 : '<span style="opacity:0.3;" title="No conciliado">⬜</span>';
 
             const btnToggle = esAm
-              ? `<button type="button" class="btn btn-sm btn-outline-secondary btn-toggle-hijos" data-padre="${item.idTransaccion}">👁️ Desglose</button>`
+              ? `<button type="button" class="btn btn-sm btn-outline-secondary btn-toggle-hijos" data-padre="${item.idTransaccion}">🙈 Oculto</button>`
               : "";
+
+            // const card = document.createElement("div");
+            // card.className = `card hist-card p-3 shadow-sm ${item.conciliado && modoConc ? "fila-conciliada" : ""}`;
+            // card.style.backgroundColor = colorFondo;
+            // card.style.borderLeft = `6px solid ${colorBorde}`;
+            // if (esParteDeDesglose && !esAm) {
+            //   card.dataset.hijoDe = item.idTransaccion;
+            // }
+
+        
 
             const card = document.createElement("div");
             card.className = `card hist-card p-3 shadow-sm ${item.conciliado && modoConc ? "fila-conciliada" : ""}`;
@@ -2899,6 +2909,7 @@
             card.style.borderLeft = `6px solid ${colorBorde}`;
             if (esParteDeDesglose && !esAm) {
               card.dataset.hijoDe = item.idTransaccion;
+              card.classList.add("d-none");
             }
 
             card.innerHTML = `

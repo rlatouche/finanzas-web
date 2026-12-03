@@ -1,0 +1,58 @@
+name: Backup Diario a Google Drive
+
+on:
+  schedule:
+    # Ejecuta todos los días a las 03:30 UTC (10:30 PM hora Colombia)
+    - cron: "30 3 * * *"
+  workflow_dispatch: # Permite ejecución manual desde la pestaña Actions
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Exportar base de datos desde Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          APP_EMAIL: ${{ secrets.APP_EMAIL }}
+          APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
+        run: node scripts/backup-supabase.mjs
+
+      - name: Instalar rclone
+        run: |
+          curl -O https://downloads.rclone.org/rclone-current-linux-amd64.zip
+          unzip -q rclone-current-linux-amd64.zip
+          sudo cp rclone-*-linux-amd64/rclone /usr/local/bin/
+          sudo chmod +x /usr/local/bin/rclone
+
+      - name: Configurar credenciales de rclone
+        run: |
+          mkdir -p ~/.config/rclone
+          cat << 'EOF' > ~/.config/rclone/rclone.conf
+          ${{ secrets.RCLONE_CONF }}
+          EOF
+
+      - name: Subir respaldo a Google Drive
+        run: |
+          rclone copy backups_tmp/ gdrive:Backups/Finanzas/ --progress
+
+      - name: Rotar respaldos antiguos (conservar últimos 60 días)
+        run: |
+          rclone delete gdrive:Backups/Finanzas/ --min-age 60d
+
+      - name: Limpiar configuración local
+        if: always()
+        run: rm -rf ~/.config/rclone backups_tmp

@@ -14,15 +14,14 @@ if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !APP_EMAIL || !APP_PASSWORD) {
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-// Lista completa de tablas a respaldar (sin la ya eliminada tasas_cambio)
+// Nombres exactos de las 7 tablas verificadas en Supabase
 const TABLAS = [
   "monedas",
   "tasa_monedas",
   "cuentas",
   "categorias",
-  "subcategorias",
   "beneficiarios",
-  "plantillas",
+  "plantillas_asientos",
   "transacciones",
 ];
 
@@ -68,6 +67,7 @@ async function ejecutarBackup() {
       fecha_utc: new Date().toISOString(),
       version: "2.0",
       origen: "finanzas-web",
+      tablas: TABLAS,
     },
     datos: {},
   };

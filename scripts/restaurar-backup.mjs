@@ -1,6 +1,3 @@
-
-
-
 import { createClient } from "@supabase/supabase-js";
 import fs from "node:fs";
 import zlib from "node:zlib";
@@ -14,7 +11,9 @@ const archivo = process.argv[2];
 const modoReal = process.argv.includes("--ejecutar");
 
 if (!archivo) {
-  console.error("Uso: node scripts/restaurar-backup.mjs <archivo.json.gz> [--ejecutar]");
+  console.error(
+    "Uso: node scripts/restaurar-backup.mjs <archivo.json.gz> [--ejecutar]",
+  );
   process.exit(1);
 }
 
@@ -43,7 +42,9 @@ async function insertarPorLotes(tabla, filas) {
     // upsert actualiza si el ID ya existe o inserta si fue borrado
     const { error } = await supabase.from(tabla).upsert(bloque);
     if (error) {
-      throw new Error(`Error restaurando '${tabla}' (lote ${i}): ${error.message}`);
+      throw new Error(
+        `Error restaurando '${tabla}' (lote ${i}): ${error.message}`,
+      );
     }
   }
 }
@@ -58,12 +59,16 @@ async function restaurar() {
   console.log(`📂 Respaldo cargado (${backup.meta?.fecha_utc})`);
 
   if (!modoReal) {
-    console.log("🛡️  MODO SIMULACIÓN (--dry-run): No se escribirá nada en Supabase.");
+    console.log(
+      "🛡️  MODO SIMULACIÓN (--dry-run): No se escribirá nada en Supabase.",
+    );
     for (const tabla of ORDEN_INSERCION) {
       const cant = backup.datos?.[tabla]?.length || 0;
       console.log(`   - Listo para restaurar '${tabla}': ${cant} registros`);
     }
-    console.log("\nPara aplicar realmente en Supabase, añade --ejecutar al comando.");
+    console.log(
+      "\nPara aplicar realmente en Supabase, añade --ejecutar al comando.",
+    );
     return;
   }
 
@@ -76,7 +81,9 @@ async function restaurar() {
 
   for (const tabla of ORDEN_INSERCION) {
     const filas = backup.datos?.[tabla] || [];
-    process.stdout.write(`⬆️  Restaurando ${tabla} (${filas.length} filas)... `);
+    process.stdout.write(
+      `⬆️  Restaurando ${tabla} (${filas.length} filas)... `,
+    );
     if (filas.length > 0) {
       await insertarPorLotes(tabla, filas);
     }

@@ -1,0 +1,5 @@
+Escenarios de uso en la vida real
+
+    Borrado accidental de algunas transacciones o categorías: Ejecutas node scripts/restaurar-backup.mjs backup.json.gz --ejecutar. Como usa .upsert(), recrea únicamente las filas que faltaban y deja intactos los movimientos nuevos que hayas registrado después del respaldo.
+
+    Desastre total o migración a un nuevo proyecto de Supabase: Primero cargas tu estructura SQL (schema.sql) en el proyecto limpio y luego corres el mismo script con --ejecutar para poblar todas las tablas en orden.

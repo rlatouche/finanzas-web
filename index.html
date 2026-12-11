@@ -2857,15 +2857,18 @@
           listaDiv.innerHTML = "";
 
           // 1. Identifica qué IDs tienen cabecera padre (exactamente la misma regla que `esAm`)
-          const idsConPadre = new Set(
-            movimientosHistorial
-              .filter((m) => m.memo === "Asiento Compuesto")
-              .map((m) => m.idTransaccion),
-          );
+ const esFilaPadre = (m) =>
+  m.memo === "Asiento Compuesto" ||
+  m.categoria === "[Asiento con múltiples partidas]";
 
+const idsConPadre = new Set(
+  movimientosHistorial
+    .filter(esFilaPadre)
+    .map((m) => m.idTransaccion),
+);
           movimientosHistorial.forEach((item, index) => {
             const esTr = item.tipo === "Transferencia";
-            const esAm = item.memo === "Asiento Compuesto";
+            const esAm = esFilaPadre(item);
             const strId = String(item.idTransaccion || "").trim();
             const esParteDeDesglose =
               strId.startsWith("2") || strId.startsWith("3");
